@@ -195,7 +195,7 @@
       font-family: inherit;
       font-size: 14px;
       font-weight: bold;
-      padding: 11px 18px;
+      padding: 11px 16px;
       cursor: pointer;
       border-right: 1px solid rgba(255, 255, 255, 0.14);
     }
@@ -442,6 +442,12 @@
       color: #222222;
     }
 
+    .field input[readonly] {
+      background-color: #eef2f6;
+      color: #37475a;
+      font-weight: bold;
+    }
+
     .field input[type="file"] {
       border: 1px solid #b8c2ce;
       padding: 6px 8px;
@@ -522,14 +528,7 @@
       background-color: #e7eef6;
     }
 
-    /* Main split: Board + Chat room */
-    .content-split {
-      display: grid;
-      grid-template-columns: 1.65fr 1fr;
-      gap: 14px;
-      align-items: start;
-    }
-
+    /* Board & Chat sections */
     .board-panel,
     .chat-panel {
       background-color: #ffffff;
@@ -611,7 +610,7 @@
 
     .post-img {
       width: 100%;
-      max-height: 220px;
+      max-height: 240px;
       object-fit: cover;
       border: 1px solid #d5dde7;
     }
@@ -698,7 +697,7 @@
 
     .comment-form {
       display: grid;
-      grid-template-columns: 95px 1fr auto;
+      grid-template-columns: 120px 1fr auto;
       gap: 6px;
     }
 
@@ -710,29 +709,35 @@
       background-color: #ffffff;
     }
 
-    /* Chat room box */
+    .comment-form input[readonly] {
+      background-color: #eef2f6;
+      color: #37475a;
+      font-weight: bold;
+    }
+
+    /* Dedicated chat room category section */
     .chat-body {
-      padding: 10px 12px;
+      padding: 12px 14px;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
     .chat-messages {
-      height: 360px;
+      height: 400px;
       overflow-y: auto;
       border: 1px solid #d5dde7;
       background-color: #f8fafc;
-      padding: 8px 10px;
+      padding: 10px 12px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
     }
 
     .chat-msg {
       background-color: #ffffff;
       border: 1px solid #e0e6ee;
-      padding: 6px 8px;
+      padding: 7px 9px;
       font-size: 12px;
     }
 
@@ -752,21 +757,25 @@
     .chat-nick-row {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       font-size: 12px;
     }
 
     .chat-nick-row input {
-      flex: 1;
+      width: 200px;
+      max-width: 100%;
       border: 1px solid #b8c2ce;
-      padding: 5px 7px;
+      padding: 5px 8px;
       font-size: 12px;
       font-family: inherit;
+      background-color: #eef2f6;
+      color: #37475a;
+      font-weight: bold;
     }
 
     .chat-send-row {
       display: flex;
-      gap: 6px;
+      gap: 8px;
     }
 
     .chat-send-row input {
@@ -804,12 +813,6 @@
       gap: 8px;
     }
 
-    @media (max-width: 920px) {
-      .content-split {
-        grid-template-columns: 1fr;
-      }
-    }
-
     @media (max-width: 820px) {
       .top-grid,
       .write-form,
@@ -833,8 +836,8 @@
       <span id="statusLabel">한영외국어고등학교 프랑스어과 · 학과 팁 공유 마당</span>
       <div class="top-utility-right">
         <div class="top-utility-links">
-          <a href="#boardSection">게시판</a>
-          <a href="#chatSection">대화방</a>
+          <a href="#boardSection" id="navBoardLink">게시판</a>
+          <a href="#chatTabSection" id="navChatLink">대화방</a>
           <a href="#" id="topResetBtn">전체보기</a>
         </div>
         <div class="auth-bar" id="authBar">
@@ -870,6 +873,7 @@
           <li><button type="button" class="cat-btn" data-cat="공부법">공부법</button></li>
           <li><button type="button" class="cat-btn" data-cat="학교생활">학교생활</button></li>
           <li><button type="button" class="cat-btn" data-cat="기타">기타</button></li>
+          <li><button type="button" class="cat-btn" data-cat="대화방">대화방</button></li>
         </ul>
         <button type="button" class="write-trigger" id="toggleFormBtn">글쓰기 (사진·스크립트)</button>
       </div>
@@ -909,7 +913,7 @@
             <input type="text" id="signupId" required minlength="3" maxlength="30" placeholder="3자 이상 아이디" />
           </div>
           <div class="field">
-            <label for="signupName">표시 이름 (닉네임) *</label>
+            <label for="signupName">표시 이름 (고정 닉네임) *</label>
             <input type="text" id="signupName" required maxlength="25" placeholder="예: 2학년 FR 김OO" />
           </div>
           <div class="field full">
@@ -930,7 +934,7 @@
           <h1>한영외고 프랑스어과 학교생활 및 학습 안내</h1>
           <p>
             수업 방식과 선생님 피드백, 내신·회화 공부법, 학교 일정·운영 팁, 발표 스크립트와
-            참고 사진을 공유하고 게시물별 댓글과 대화방으로 소통할 수 있습니다.
+            참고 사진을 공유하고 게시물별 댓글과 대화방 카테고리에서 소통할 수 있습니다.
           </p>
         </div>
         <div class="visual-meta">
@@ -945,14 +949,14 @@
         <ul class="quick-links">
           <li><button type="button" class="quick-cat" data-cat="선생님 팁">선생님 팁 보기</button></li>
           <li><button type="button" class="quick-cat" data-cat="공부법">공부법 보기</button></li>
-          <li><button type="button" class="quick-cat" data-cat="학교생활">학교생활 보기</button></li>
+          <li><button type="button" class="quick-cat" data-cat="대화방">대화방 보기</button></li>
           <li><button type="button" id="quickWriteBtn">새 팁 등록하기</button></li>
         </ul>
       </aside>
     </div>
 
     <div class="config-bar" id="configBar">
-      <strong>안내:</strong> 게시물 삭제 시 관리자 코드 확인이 필요합니다. 댓글과 대화방에는 개인 연락처나 민감한 정보를 적지 말고 학습·학교생활 주제로 이야기해 주세요.
+      <strong>안내:</strong> 글쓰기·댓글·대화방 이용 시 로그인이 필요하며, 작성자 및 대화방 이름은 로그인한 계정 이름으로 자동 고정됩니다. 게시물 삭제 시 관리자 코드가 필요합니다.
     </div>
 
     <section class="write-box" id="writeBox" aria-label="새 팁 등록">
@@ -972,8 +976,8 @@
         </div>
 
         <div class="field">
-          <label for="postAuthor">작성자 (선택)</label>
-          <input type="text" id="postAuthor" placeholder="예: 2학년 프랑스어과" maxlength="30" />
+          <label for="postAuthor">작성자 (로그인 계정 고정)</label>
+          <input type="text" id="postAuthor" readonly placeholder="로그인 필요" maxlength="30" />
         </div>
 
         <div class="field full">
@@ -1008,35 +1012,33 @@
       </form>
     </section>
 
-    <div class="content-split">
-      <main class="board-panel" id="boardSection">
-        <div class="board-top">
-          <span class="board-title" id="currentBoardTitle">전체 팁 게시판</span>
-          <span class="board-count" id="filteredCount">총 0건</span>
-        </div>
-        <div class="post-list" id="postList" aria-live="polite"></div>
-      </main>
+    <main class="board-panel" id="boardSection">
+      <div class="board-top">
+        <span class="board-title" id="currentBoardTitle">전체 팁 게시판</span>
+        <span class="board-count" id="filteredCount">총 0건</span>
+      </div>
+      <div class="post-list" id="postList" aria-live="polite"></div>
+    </main>
 
-      <aside class="chat-panel" id="chatSection" aria-label="프랑스어과 대화방">
-        <div class="board-top">
-          <span class="board-title">프랑스어과 대화방</span>
-          <span class="board-count" id="chatCountLabel">0개 메시지</span>
+    <section class="chat-panel" id="chatTabSection" aria-label="프랑스어과 대화방" style="display:none;">
+      <div class="board-top">
+        <span class="board-title">프랑스어과 대화방</span>
+        <span class="board-count" id="chatCountLabel">0개 메시지</span>
+      </div>
+      <div class="chat-body">
+        <div class="chat-nick-row">
+          <label for="chatNick">대화 이름 (고정):</label>
+          <input type="text" id="chatNick" readonly placeholder="로그인 필요" maxlength="20" />
         </div>
-        <div class="chat-body">
-          <div class="chat-nick-row">
-            <label for="chatNick">닉네임:</label>
-            <input type="text" id="chatNick" placeholder="예: 1학년 FR" maxlength="20" />
-          </div>
 
-          <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+        <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
 
-          <form class="chat-send-row" id="chatForm">
-            <input type="text" id="chatInput" placeholder="대화방에 메시지를 입력하세요" maxlength="300" required />
-            <button type="submit" class="btn-portal" id="sendChatBtn">전송</button>
-          </form>
-        </div>
-      </aside>
-    </div>
+        <form class="chat-send-row" id="chatForm">
+          <input type="text" id="chatInput" placeholder="로그인 후 대화방에 메시지를 입력하세요" maxlength="300" required />
+          <button type="submit" class="btn-portal" id="sendChatBtn">전송</button>
+        </form>
+      </div>
+    </section>
   </div>
 
   <footer class="site-foot">
@@ -1092,6 +1094,8 @@
     let selectedPhotoData = "";
 
     const postList = document.getElementById("postList");
+    const boardSection = document.getElementById("boardSection");
+    const chatTabSection = document.getElementById("chatTabSection");
     const writeBox = document.getElementById("writeBox");
     const postForm = document.getElementById("postForm");
     const submitPostBtn = document.getElementById("submitPostBtn");
@@ -1134,6 +1138,13 @@
       return `${mm}-${dd} ${hh}:${min}`;
     }
 
+    function requireLogin(message = "글쓰기, 댓글, 대화방 이용을 위해 먼저 로그인해 주세요.") {
+      if (currentUser && currentUser.name) return true;
+      alert(message);
+      openAuthPanel("login");
+      return false;
+    }
+
     function loadUsers() {
       try {
         const raw = JSON.parse(localStorage.getItem(USERS_KEY) || "[]");
@@ -1150,12 +1161,12 @@
     function loadSession() {
       try {
         const persisted = JSON.parse(localStorage.getItem(SESSION_PERSIST_KEY) || "null");
-        if (persisted && persisted.id) {
+        if (persisted && persisted.id && persisted.name) {
           currentUser = persisted;
           return;
         }
         const temp = JSON.parse(sessionStorage.getItem(SESSION_TEMP_KEY) || "null");
-        if (temp && temp.id) {
+        if (temp && temp.id && temp.name) {
           currentUser = temp;
         }
       } catch (_) {
@@ -1184,17 +1195,18 @@
         authUserText.style.display = "inline";
         openLoginBtn.style.display = "none";
         logoutBtn.style.display = "inline-block";
-        if (!postAuthorInput.value.trim()) {
-          postAuthorInput.value = currentUser.name;
-        }
-        if (!chatNick.value.trim()) {
-          chatNick.value = currentUser.name;
-        }
+        postAuthorInput.value = currentUser.name;
+        chatNick.value = currentUser.name;
+        chatInput.placeholder = `${currentUser.name}님으로 메시지 입력`;
       } else {
         authUserText.textContent = "";
         authUserText.style.display = "none";
         openLoginBtn.style.display = "inline-block";
         logoutBtn.style.display = "none";
+        postAuthorInput.value = "";
+        chatNick.value = "";
+        chatInput.placeholder = "로그인 후 대화방에 메시지를 입력하세요";
+        toggleForm(false);
       }
       renderBoard();
     }
@@ -1361,7 +1373,7 @@
         return;
       }
 
-      const defaultCommentAuthor = currentUser ? currentUser.name : "";
+      const lockedAuthor = currentUser ? currentUser.name : "";
 
       postList.innerHTML = list
         .map((p) => {
@@ -1418,8 +1430,8 @@
                 <div class="comments-heading">댓글 (${postComments.length})</div>
                 <ul class="comment-list">${commentsHtml}</ul>
                 <form class="comment-form" data-post-id="${esc(p.id)}">
-                  <input type="text" name="cAuthor" placeholder="작성자" maxlength="20" value="${esc(defaultCommentAuthor)}" />
-                  <input type="text" name="cText" placeholder="댓글을 입력하세요" maxlength="250" required />
+                  <input type="text" name="cAuthor" placeholder="로그인 필요" readonly value="${esc(lockedAuthor)}" />
+                  <input type="text" name="cText" placeholder="로그인 후 댓글을 입력하세요" maxlength="250" required />
                   <button type="submit" class="btn-portal">등록</button>
                 </form>
               </div>
@@ -1469,11 +1481,11 @@
       document.querySelectorAll(".comment-form").forEach((form) => {
         form.addEventListener("submit", async (e) => {
           e.preventDefault();
+          if (!requireLogin("댓글을 남기려면 먼저 로그인해 주세요.")) return;
+
           const postId = form.dataset.postId;
-          const authorInput = form.elements.cAuthor;
           const textInput = form.elements.cText;
-          const author =
-            (authorInput.value || "").trim() || (currentUser ? currentUser.name : "학우");
+          const author = currentUser.name;
           const text = (textInput.value || "").trim();
           if (!text) return;
 
@@ -1510,21 +1522,37 @@
       document.querySelectorAll(".cat-btn").forEach((b) => {
         b.classList.toggle("active", b.dataset.cat === cat);
       });
-      renderBoard();
+
+      if (cat === "대화방") {
+        boardSection.style.display = "none";
+        writeBox.classList.remove("open");
+        chatTabSection.style.display = "block";
+        renderChat();
+      } else {
+        chatTabSection.style.display = "none";
+        boardSection.style.display = "block";
+        renderBoard();
+      }
     }
 
     function toggleForm(forceOpen) {
       const shouldOpen = typeof forceOpen === "boolean" ? forceOpen : !writeBox.classList.contains("open");
+      if (shouldOpen && !requireLogin("글을 작성하려면 먼저 로그인해 주세요.")) return;
+
+      if (shouldOpen && selectedCat === "대화방") {
+        setCategory("전체");
+      }
+
       writeBox.classList.toggle("open", shouldOpen);
       if (shouldOpen) {
-        const authorField = document.getElementById("postAuthor");
-        if (currentUser && !authorField.value.trim()) {
-          authorField.value = currentUser.name;
-        }
+        document.getElementById("postAuthor").value = currentUser ? currentUser.name : "";
         document.getElementById("postTitle").focus();
       } else {
         postForm.reset();
         resetPhoto();
+        if (currentUser) {
+          document.getElementById("postAuthor").value = currentUser.name;
+        }
       }
     }
 
@@ -1534,9 +1562,23 @@
 
     document.querySelectorAll(".quick-cat").forEach((btn) => {
       btn.addEventListener("click", () => {
-        setCategory(btn.dataset.cat);
-        document.getElementById("boardSection").scrollIntoView({ behavior: "smooth" });
+        const cat = btn.dataset.cat;
+        setCategory(cat);
+        const targetEl = cat === "대화방" ? chatTabSection : boardSection;
+        targetEl.scrollIntoView({ behavior: "smooth" });
       });
+    });
+
+    document.getElementById("navBoardLink").addEventListener("click", (e) => {
+      e.preventDefault();
+      if (selectedCat === "대화방") setCategory("전체");
+      boardSection.scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.getElementById("navChatLink").addEventListener("click", (e) => {
+      e.preventDefault();
+      setCategory("대화방");
+      chatTabSection.scrollIntoView({ behavior: "smooth" });
     });
 
     document.getElementById("toggleFormBtn").addEventListener("click", () => toggleForm());
@@ -1562,12 +1604,13 @@
     document.getElementById("searchForm").addEventListener("submit", (e) => {
       e.preventDefault();
       keyword = searchInput.value;
-      renderBoard();
+      if (selectedCat === "대화방") setCategory("전체");
+      else renderBoard();
     });
 
     searchInput.addEventListener("input", (e) => {
       keyword = e.target.value;
-      renderBoard();
+      if (selectedCat !== "대화방") renderBoard();
     });
 
     postPhotoFile.addEventListener("change", async (e) => {
@@ -1594,10 +1637,10 @@
 
     postForm.addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (!requireLogin("글을 등록하려면 먼저 로그인해 주세요.")) return;
+
       const category = document.getElementById("postCat").value;
-      const author =
-        document.getElementById("postAuthor").value.trim() ||
-        (currentUser ? currentUser.name : "학우");
+      const author = currentUser.name;
       const title = document.getElementById("postTitle").value.trim();
       const body = document.getElementById("postBody").value.trim();
       const script = document.getElementById("postScript").value;
@@ -1643,8 +1686,9 @@
 
     chatForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const nick =
-        (chatNick.value || "").trim() || (currentUser ? currentUser.name : "학우");
+      if (!requireLogin("대화방에 메시지를 보내려면 먼저 로그인해 주세요.")) return;
+
+      const nick = currentUser.name;
       const text = (chatInput.value || "").trim();
       if (!text) return;
 
@@ -1676,6 +1720,10 @@
     loadUsers();
     loadSession();
     syncAuthUI();
+
+    if (!currentUser) {
+      openAuthPanel("login");
+    }
 
     if (isConfigured) {
       statusLabel.textContent = "한영외국어고등학교 프랑스어과 · 학과 팁 공유 마당";
